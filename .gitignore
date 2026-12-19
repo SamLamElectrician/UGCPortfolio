@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.checks/
+
+# Local photo originals and unused branding assets
+/*.jpg
+/*.JPG
+/public/logos/
+/scripts/
+/public/frames/*
+!/public/frames/stage.jpg
+!/public/frames/audience.jpg
+!/public/frames/outdoors.jpg
+!/public/frames/reception.jpg
+!/public/frames/workshop.jpg
+!/public/frames/networking.jpg
