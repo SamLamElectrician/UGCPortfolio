@@ -35,7 +35,7 @@ function Header() {
   const [active, setActive] = useState('home')
   useEffect(() => {
     function update() {
-      const current = ['home', 'work', 'experience', 'about', 'contact'].filter(id =>
+      const current = ['home', 'about', 'work', 'experience', 'contact'].filter(id =>
         document.getElementById(id).getBoundingClientRect().top <= window.innerHeight * 0.4
       )
       setActive(current.at(-1) || 'home')
@@ -49,7 +49,7 @@ function Header() {
     <div className="wrap bar">
       <Signature />
       <nav id="navigation" className={open ? 'open' : ''}>
-        {['Home', 'Work', 'Experience', 'About'].map(label =>
+        {['Home', 'About', 'Work', 'Experience'].map(label =>
           <a key={label} href={'#' + label.toLowerCase()} aria-current={active === label.toLowerCase() ? 'location' : undefined}>{label}</a>
         )}
       </nav>
@@ -144,12 +144,12 @@ function Experience() {
       <article>
         <p className="label">Current</p>
         <h3>Software Engineer at Mimecast</h3>
-        <p>I work on software that helps customers manage cybersecurity risks. My engineering work spans Java services built with Micronaut, AWS infrastructure and monitoring for the products I ship.</p>
+        <p>I build AI tools and Model Context Protocol (MCP) servers for cybersecurity teams. I use Java and Micronaut to build backend services and run them on AWS.</p>
       </article>
       <article>
         <p className="label">Previously</p>
         <h3>Elevate Security</h3>
-        <p>I worked with customers to troubleshoot technical issues and stayed with the team when Mimecast acquired Elevate Security.</p>
+        <p>I helped build data-driven cybersecurity platforms and worked directly with customers to set expectations around features and delivery timelines.</p>
       </article>
       <article>
         <p className="label">Before software</p>
@@ -165,8 +165,6 @@ function App() {
     <Header />
     <main>
       <Hero/>
-      <Work/>
-      <Experience/>
       <section className="wrap block about" id="about">
         <img loading="lazy" src={networking} alt="Small groups meeting at an evening event"/>
         <div>
@@ -177,6 +175,8 @@ function App() {
           <p>My work on camera and at events often overlaps. I can help you plan a launch, capture what happens on the day and turn those moments into short videos for your audience.</p>
         </div>
       </section>
+      <Work/>
+      <Experience/>
     </main>
     <footer id="contact">
       <div className="wrap block">
